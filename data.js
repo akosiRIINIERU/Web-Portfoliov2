@@ -23,19 +23,19 @@ const PROJECTS = [
         links: [['Device code', GH + 'VitalTrackESP32'], ['App code', GH + 'Vital-Track']]
     },
     {
-        name: 'BoardBuddy', model: 'house',
+        name: 'BoardBuddy', short: 'BoBu', model: 'house',
         text: 'A boarding house rental app for tenants and landlords, with listings, chat, payments and rent renewals. A team project.',
         stack: 'React Native, Expo',
         links: [['Source code', GH + 'BoBu']]
     },
     {
-        name: 'Cofy n Pastre', model: 'cup',
+        name: 'Cofy n Pastre', short: 'Cofy', model: 'cup',
         text: 'Two apps for a coffee shop and bakery: a point of sale with discounts and sales history, and a storefront for customers to order.',
         stack: 'React Native, Expo',
         links: [['Point of sale', GH + 'CofynPastry'], ['Shop app', GH + 'cofynpastre_ecommerce']]
     },
     {
-        name: 'Hotel reservation', model: 'key',
+        name: 'Hotel reservation', short: 'Hotel', model: 'key',
         text: 'An admin dashboard for rooms, reservations and walk-in bookings, plus a mobile app for guests.',
         stack: 'React, Vite, React Native, Supabase',
         links: []
@@ -49,7 +49,10 @@ const PICTURES = [
     { file: 'P3.png', thumb: 'thumbs/P3.jpg', type: 'photo', title: 'Sunset over the hills', ratio: 1.9 },
     { file: 'WIP.png', thumb: 'thumbs/WIP.jpg', type: 'art', title: 'Work in progress, with references', ratio: 1.33 },
     { file: 'P1.png', thumb: 'thumbs/P1.jpg', type: 'photo', title: 'Late afternoon on the sidewalk', ratio: 1.49 },
-    { file: 'P2.jpg', thumb: 'thumbs/P2.jpg', type: 'photo', title: 'Pool under the trees', ratio: 1.5 }
+    { file: 'P2.jpg', thumb: 'thumbs/P2.jpg', type: 'photo', title: 'Pool under the trees', ratio: 1.5 },
+    { file: 'photos/beach-sunset.jpg', thumb: 'thumbs/beach-sunset.jpg', type: 'photo', title: 'Sunset from the sand', ratio: 2.11 },
+    { file: 'photos/silhouette.jpg', thumb: 'thumbs/silhouette.jpg', type: 'photo', title: 'Silhouette at golden hour', ratio: 0.75 },
+    { file: 'photos/bridge-traffic.jpg', thumb: 'thumbs/bridge-traffic.jpg', type: 'photo', title: 'Rush hour on the red bridge', ratio: 0.75 }
 ];
 
 // [repository name, language, live link if any]

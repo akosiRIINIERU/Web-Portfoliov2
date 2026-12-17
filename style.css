@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bar {
     position: fixed; inset: 0 0 auto 0; z-index: 10;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 6vw; background: linear-gradient(#000 30%, transparent);
+    padding: 18px 6vw; background: rgba(0, 0, 0, .78); backdrop-filter: blur(10px);
 }
 .brand { font-family: var(--display); color: var(--bone); text-decoration: none; }
 .bar nav { display: flex; gap: 30px; }
@@ -61,7 +61,7 @@ h1 span + span { animation-delay: .12s; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .btn {
     display: inline-block; padding: 13px 26px; border: 1px solid var(--red); color: var(--bone);
-    text-decoration: none; font-weight: 700;
+    text-decoration: none; font-weight: 700; background: var(--black);
     clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
     transition: background .25s, color .25s, translate .25s var(--ease);
 }
@@ -109,7 +109,18 @@ dt { color: var(--red); font-weight: 700; }
 .picker button:hover { color: var(--bone); padding-left: 28px; }
 .picker [aria-selected="true"] { background: var(--red); color: var(--black); font-weight: 700; }
 .picker [aria-selected="true"]:hover { color: var(--black); }
-.stage { position: relative; min-height: 460px; background: radial-gradient(circle at 50% 55%, var(--wine), var(--black) 70%); }
+.stage { position: relative; min-height: 460px; overflow: hidden; background: radial-gradient(circle at 50% 55%, var(--wine), var(--black) 70%); }
+.stage::before {
+    content: attr(data-name); position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+    font: 400 clamp(3.4rem, 9vw, 7.5rem)/.9 var(--display); color: transparent; -webkit-text-stroke: 1px var(--red);
+    opacity: .45; padding: 20px; animation: drift 14s ease-in-out infinite alternate;
+}
+.stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 3px, rgba(255, 31, 53, .05) 3px 4px);
+}
+.webgl .stage::before { opacity: .35; }
+@keyframes drift { from { transform: translateX(-4%) scale(1); } to { transform: translateX(4%) scale(1.06); } }
 #model-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 #model-canvas:active { cursor: grabbing; }
 .detail { padding: 34px 30px; border-left: 1px solid var(--wine); }

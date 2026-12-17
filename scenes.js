@@ -1,6 +1,9 @@
 // 3D scenes: the breakable shell in the hero and the project models.
 // Every model is built from code, so there are no model files to download.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+// Loaded as a classic script with a dynamic import, so it also works when
+// index.html is opened straight from disk (file://), not only from a server.
+(async () => {
+const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RED = 0xff1f35, BONE = 0xf4eded;
@@ -96,10 +99,50 @@ function hero() {
     }).flat(), 3));
     const embers = new THREE.Points(dust, new THREE.PointsMaterial({ color: RED, size: .035 }));
 
+    // Floating shapes across the whole background, including behind the text.
+    const shapes = [
+        () => new THREE.OctahedronGeometry(.5),
+        () => new THREE.TorusKnotGeometry(.45, .12, 64, 8),
+        () => new THREE.TorusGeometry(.5, .08, 8, 32),
+        () => new THREE.TetrahedronGeometry(.55),
+        () => new THREE.BoxGeometry(.6, .6, .6),
+        () => new THREE.IcosahedronGeometry(.5)
+    ];
+    const wire = new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: .35 });
+    const ghost = new THREE.MeshBasicMaterial({ color: BONE, wireframe: true, transparent: true, opacity: .12 });
+    const metal = mat(0x18181c, { metalness: .9, roughness: .25 });
+    const floaters = Array.from({ length: 22 }, (_, i) => {
+        const m = new THREE.Mesh(shapes[i % shapes.length](), [wire, ghost, metal][i % 3]);
+        m.scale.setScalar(.4 + Math.random() * 1.3);
+        m.userData = {
+            spin: new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(1.4),
+            drift: new THREE.Vector3((Math.random() - .5) * .15, .08 + Math.random() * .25, 0),
+            push: new THREE.Vector3(),
+            x: Math.random(), y: Math.random(), z: -1 - Math.random() * 7
+        };
+        return m;
+    });
+    const field = new THREE.Group().add(...floaters);
+
+    // Shooting streaks that cross the background at random moments.
+    const streaks = Array.from({ length: 4 }, () => {
+        const s = new THREE.Mesh(new THREE.BoxGeometry(1.8, .025, .025),
+            new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0 }));
+        s.userData = { start: Math.random() * 6, life: 0 };
+        return s;
+    });
+    field.add(...streaks);
+
     const pointer = new THREE.Vector2();
     addEventListener('pointermove', e => pointer.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5));
-    let hit = 0, amount = 0;
-    canvas.addEventListener('click', () => hit = 1);
+    let hit = 0, amount = 0, last = 0;
+    canvas.addEventListener('click', () => {
+        hit = 1;
+        for (const f of floaters) {
+            const away = f.position.clone().sub(group.position).setZ(0);
+            f.userData.push.add(away.normalize().multiplyScalar(6));
+        }
+    });
 
     const { scene, camera } = stage(canvas, 9, (t, cam) => {
         const scrolled = Math.min(scrollY / innerHeight, 1);
@@ -119,8 +162,42 @@ function hero() {
         const wide = cam.aspect > 1;
         group.position.set(wide ? halfH * cam.aspect * .45 : 0, wide ? 0 : halfH * .38, 0);
         group.scale.setScalar(wide ? Math.min(1, cam.aspect * .62) : .62);
+
+        const dt = Math.min(t - last, .05);
+        last = t;
+        if (reduced) return;
+        for (const f of floaters) {
+            const d = f.userData;
+            // Visible half-size of the view at this shape's depth.
+            const hh = Math.tan(cam.fov * Math.PI / 360) * (cam.position.z - d.z) + 1;
+            const hw = hh * cam.aspect;
+            d.x += (d.drift.x + d.push.x) * dt / hw;
+            d.y += (d.drift.y + d.push.y) * dt / hh;
+            d.push.multiplyScalar(.95);
+            d.x = ((d.x % 1) + 1) % 1;
+            d.y = ((d.y % 1) + 1) % 1;
+            f.position.set((d.x - .5) * 2 * hw, (d.y - .5) * 2 * hh, d.z);
+            f.rotation.x += d.spin.x * dt;
+            f.rotation.y += d.spin.y * dt;
+            f.rotation.z += d.spin.z * dt;
+        }
+        field.position.x = -pointer.x * .6;
+        field.position.y = pointer.y * .4;
+        for (const s of streaks) {
+            const d = s.userData;
+            if (t < d.start) continue;
+            if (!d.life) {
+                const hh = Math.tan(cam.fov * Math.PI / 360) * 13;
+                s.position.set((Math.random() - .2) * hh * cam.aspect * 2, hh * (.3 + Math.random() * .7), -4);
+                s.rotation.z = -.5 - Math.random() * .3;
+            }
+            d.life += dt;
+            s.translateX(-dt * 22);
+            s.material.opacity = Math.sin(Math.min(d.life / 1.1, 1) * Math.PI) * .8;
+            if (d.life > 1.1) { d.life = 0; d.start = t + 2 + Math.random() * 6; }
+        }
     });
-    scene.add(group, embers);
+    scene.add(field, group, embers);
 }
 
 /* ---------------- project models ---------------- */
@@ -275,3 +352,5 @@ function viewer() {
 for (const start of [hero, viewer]) {
     try { start(); } catch (error) { console.warn('3D scene disabled:', error); }
 }
+document.documentElement.classList.add('webgl');
+})().catch(error => console.warn('3D library could not load:', error));

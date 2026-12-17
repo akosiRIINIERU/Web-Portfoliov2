@@ -78,6 +78,7 @@
         );
         if (p.links.length) detail.append(el('p', { className: 'links' }, ...p.links.map(([t, u]) => link(t, u))));
         if (p.image) detail.append(el('img', { src: p.image, alt: `Screenshot of ${p.name}`, loading: 'lazy' }));
+        $('.stage').dataset.name = p.short || p.name;
         window.currentModel = p.model;
         dispatchEvent(new CustomEvent('project', { detail: p.model }));
     }
@@ -142,7 +143,11 @@
             const next = ((Math.round(-angle / step) % n) + n) % n;
             if (next !== front) {
                 front = next;
-                [...ring.children].forEach((b, i) => b.classList.toggle('front', i === front));
+                [...ring.children].forEach((b, i) => {
+                    b.classList.toggle('front', i === front);
+                    // Cards on the far side of the ring must not catch clicks meant for the front.
+                    b.style.pointerEvents = Math.cos((i - front) * step * Math.PI / 180) > .2 ? '' : 'none';
+                });
                 caption.textContent = items[front].title;
             }
         }
