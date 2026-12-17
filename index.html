@@ -3,291 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio ni Renhiel</title>
-    <link rel="icon" href="icon.png" type="image/png" />
-    <style>
-        :root {
-            --accent: #66ccff;
-            --bg: #0f0f14;
-            --card-bg: #1b1b24;
-            --neon-glow: 0 0 15px rgba(102, 204, 255, 0.4);
-            --transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * { margin:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
-        body { background: var(--bg); color: white; overflow-x: hidden; line-height: 1.6; }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(102, 204, 255, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(102, 204, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(102, 204, 255, 0); }
-        }
-
-        #nav-toggle { display: none; }
-        .drawer-btn {
-            position: fixed; top: 20px; right: 20px; z-index: 1001;
-            background: var(--accent); color: #000; padding: 10px 20px;
-            border-radius: 50px; cursor: pointer; font-weight: bold; 
-            box-shadow: var(--neon-glow); transition: var(--transition);
-        }
-        .drawer-btn:hover { transform: scale(1.1); background: #fff; }
-
-        .drawer {
-            position: fixed; top: 0; right: -320px; width: 300px; height: 100%;
-            background: rgba(10, 10, 15, 0.98); backdrop-filter: blur(15px);
-            z-index: 1000; transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
-            padding: 100px 30px; border-left: 2px solid var(--accent);
-        }
-        .drawer a { 
-            display: block; color: white; padding: 15px 0; font-size: 1.2rem; 
-            text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.05); 
-            transition: 0.3s;
-        }
-        .drawer a:hover { color: var(--accent); padding-left: 10px; }
-        #nav-toggle:checked ~ .drawer { right: 0; }
-
-        header {
-            display: flex; align-items: center; justify-content: center;
-            gap: 40px; padding: 120px 20px; flex-wrap: wrap;
-            background: radial-gradient(circle at 50% 50%, rgba(102, 204, 255, 0.05), transparent);
-        }
-        .profile-pic {
-            width: 150px; height: 150px; border-radius: 50%;
-            object-fit: cover; border: 4px solid var(--accent);
-            animation: pulse 2.5s infinite;
-        }
-        header h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; }
-        header p { color: #aaa; font-size: 1.1rem; margin-top: 10px; }
-
-        /* --- UPDATED SCROLL ANIMATION CSS --- */
-        section { 
-            padding: 80px 10%; 
-            opacity: 0; 
-            transition: var(--transition);
-        }
-
-        /* Default Exit/Hidden State (Below the screen) */
-        section.exit-down {
-            transform: translateY(60px);
-            opacity: 0;
-        }
-
-        /* Default Exit/Hidden State (Above the screen) */
-        section.exit-up {
-            transform: translateY(-60px);
-            opacity: 0;
-        }
-
-        /* Active/Visible State */
-        section.show { 
-            opacity: 1; 
-            transform: translateY(0); 
-        }
-
-        h2 { color: var(--accent); margin-bottom: 30px; font-size: 2rem; display: flex; align-items: center; gap: 15px; }
-        h2::after { content: ""; height: 1px; background: var(--accent); flex: 1; opacity: 0.2; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-
-        .card {
-            background: var(--card-bg); border-radius: 15px; overflow: hidden;
-            transition: var(--transition); border: 1px solid rgba(255,255,255,0.05);
-            position: relative;
-        }
-        .card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: var(--neon-glow); }
-        .card img { width: 100%; height: 250px; object-fit: cover; }
-        .card .info { padding: 20px; background: var(--card-bg); }
-
-        .bio-box {
-            background: rgba(255,255,255,0.03); padding: 30px; border-radius: 15px;
-            border-left: 4px solid var(--accent); margin-bottom: 20px;
-        }
-        .bio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        
-        .edu-item { margin-bottom: 15px; position: relative; padding-left: 20px; }
-        .edu-item::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
-
-        .contact-pill {
-            display: inline-block; padding: 10px 20px; background: rgba(102, 204, 255, 0.1);
-            border-radius: 50px; border: 1px solid var(--accent); color: var(--accent);
-            text-decoration: none; margin: 5px; transition: 0.3s;
-        }
-        .contact-pill:hover { background: var(--accent); color: #000; }
-
-        footer { text-align: center; padding: 60px 20px; background: #0a0a0f; color: #444; margin-top: 50px; }
-
-        @media (max-width: 768px) {
-            header { text-align: center; padding: 80px 20px; }
-            section { padding: 40px 5%; }
-        }
-    </style>
+    <title>Renhiel Maghanoy, developer and digital artist</title>
+    <meta name="description" content="Portfolio of Renhiel B. Maghanoy, BSIT student at USTP: web and mobile apps, digital art and photography.">
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="progress" aria-hidden="true"></div>
 
-    <input type="checkbox" id="nav-toggle">
-    <label for="nav-toggle" class="drawer-btn">MENU</label>
-    <nav class="drawer">
-        <a href="#home" onclick="document.getElementById('nav-toggle').checked=false">🏠 Home</a>
-        <a href="#summary" onclick="document.getElementById('nav-toggle').checked=false">🧾 Summary</a>
-        <a href="#bio" onclick="document.getElementById('nav-toggle').checked=false">👤 Bio & Education</a>
-        <a href="#art" onclick="document.getElementById('nav-toggle').checked=false">🎨 Digital Art</a>
-        <a href="#photography" onclick="document.getElementById('nav-toggle').checked=false">📸 Photography</a>
-        <a href="#web" onclick="document.getElementById('nav-toggle').checked=false">💻 Web Projects</a>
-        <a href="#contact" onclick="document.getElementById('nav-toggle').checked=false">📬 Contact</a>
-    </nav>
-
-    <header id="home">
-        <img src="profile.jpg" class="profile-pic" alt="Renhiel Maghanoy">
-        <div>
-            <h1>Renhiel B. <br><span style="color:var(--accent)">Maghanoy</span></h1>
-            <p>3rd Year BSIT Student | Digital Artist | Programmer</p>
-        </div>
+    <header class="bar">
+        <a class="brand" href="#home">RiinieruNova</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#repos">All repos</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <section id="summary" class="exit-down">
-        <h2>🧾 Summary</h2>
-        <div class="bio-box">
-            I am a third-year Information Technology student at <strong>USTP</strong> with a passion for web development, digital art, and creative media. I specialize in designing visually appealing interfaces and capturing meaningful moments through technology and artistic expression.
-        </div>
-    </section>
-
-    <section id="bio" class="exit-down">
-        <h2>👤 Personal Details & Education</h2>
-        <div class="bio-grid">
-            <div class="bio-box">
-                <h3 style="color:var(--accent); margin-bottom:15px;">Personal Profile</h3>
-                <p><strong>Birthdate:</strong> June 7, 2005</p>
-                <p><strong>Sex:</strong> Male | <strong>Status:</strong> Single</p>
-                <p><strong>Nationality:</strong> Filipino | <strong>Religion:</strong> Catholic</p>
-                <p><strong>Height:</strong> 5'1" | <strong>Weight:</strong> 59 kg</p>
-                <p><strong>Birthplace:</strong> Maramag District Hospital, Maramag, Bukidnon</p>
-                <p><strong>Address:</strong> Zone 13, Assumption Village, Patag, Cagayan de Oro City</p>
-                <p><strong>Email:</strong> maghanoy.renhiel765@gmail.com</p>
-                <p><strong>Contact Number:</strong> 09971681197</p>
-            </div>
-            
-            <div class="bio-box">
-                <h3 style="color:var(--accent); margin-bottom:15px;">Education</h3>
-                <div class="edu-item">
-                    <strong>USTP</strong><br>
-                    BS Information Technology (Current)
-                </div>
-                <div class="edu-item">
-                    <strong>COC - SHS</strong><br>
-                    TVL-IT Focused on Programming (2020-2023)
-                </div>
-                <div class="edu-item">
-                    <strong>CDO National High School</strong><br>
-                    Junior High School (2018-2020)
+    <main>
+        <section class="hero" id="home">
+            <canvas id="hero-canvas" aria-label="A red core inside a cracked black shell. Click it to shatter it."></canvas>
+            <div class="hero-text">
+                <h1><span>Renhiel B.</span> <span>Maghanoy</span></h1>
+                <p>Third-year BSIT student at USTP. I build web and mobile apps, paint digitally and take photos.</p>
+                <div class="actions">
+                    <a class="btn solid magnetic" href="#projects">See my projects</a>
+                    <a class="btn magnetic" href="#gallery">Open the gallery</a>
                 </div>
             </div>
+            <p class="hint">Click the shell to break it</p>
+        </section>
 
-            <div class="bio-box">
-                <h3 style="color:var(--accent); margin-bottom:15px;">Interests</h3>
-                <p><strong>Hobbies:</strong> Drawing, Gaming, Editing, Cooking, Editing</p>
-                <p><strong>Skills:</strong> Python, HTML, CSS, UI/UX Design, Digital Art, Photography, Basic Networking, Basic Database Fundamentals</p>
-                <p><strong>Art Styles:</strong>Landscape Digital Painting, Anime, Semi-Realism</p>
-                <p><strong>Favorite Food:</strong> Anything Spicy as long it is edible</p>
-                <p><strong>Favorite Music:</strong> J-Pop, Anime OP/ED, Indie-pop, Jazz, Psychedelia, Lo-fi</p>
-                <p><strong>Games:</strong> Mobile Legends, League of Legends, League of Legends: Wildrift, GTA V, Valorant, CODM, Genshin Impact, Wuthering Waves and any other games</p>
-                <p><strong>Catchphrase:</strong> <br><span style="color:var(--accent); font-style: italic;">"badeya"</span></p>
-            </div>
-        </div>
-    </section>
+        <section id="about" class="reveal">
+            <h2>About me</h2>
+            <div class="about">
+                <figure class="portrait tilt">
+                    <img src="thumbs/profile.jpg" alt="Renhiel Maghanoy">
+                    <figcaption>"badeya"</figcaption>
+                </figure>
 
-    <section id="art" class="exit-down">
-        <h2>🎨 Digital Art Projects</h2>
-        <div class="grid">
-            <div class="card"><img src="A1.png"><div class="info">Digital Artwork #1</div></div>
-            <div class="card"><img src="A2.png"><div class="info">Digital Artwork #2</div></div>
-            <div class="card"><img src="WIP.png"><div class="info">Digital Artwork #3 (WIP)</div></div>
-        </div>
-    </section>
+                <div>
+                    <p class="lead">I am a third-year Information Technology student at <strong>USTP</strong> with a passion for web development, digital art and creative media. I design visually appealing interfaces and capture meaningful moments through technology and artistic expression.</p>
 
-    <section id="photography" class="exit-down">
-        <h2>📸 Photography</h2>
-        <div class="grid">
-            <div class="card"><img src="P1.png"><div class="info">Moment Capture #1</div></div>
-            <div class="card"><img src="P2.jpg"><div class="info">Moment Capture #2</div></div>
-            <div class="card"><img src="P3.png"><div class="info">Moment Capture #3</div></div>
-            <div class="card"><img src="P4.png"><div class="info">Moment Capture #4</div></div>
-        </div>
-    </section>
+                    <div class="tabs" role="tablist" aria-label="More about me">
+                        <button role="tab" id="t-skills" aria-controls="p-skills" aria-selected="true">Skills</button>
+                        <button role="tab" id="t-school" aria-controls="p-school" aria-selected="false">Education</button>
+                        <button role="tab" id="t-life" aria-controls="p-life" aria-selected="false">Interests</button>
+                        <button role="tab" id="t-profile" aria-controls="p-profile" aria-selected="false">Profile</button>
+                    </div>
 
-    <section id="web" class="exit-down">
-        <h2>💻 Website Development</h2>
-        <div class="grid">
-            <div class="card">
-                <img src="W1.png">
-                <div class="info">
-                    <strong>Telehealth v2</strong><br>
-                    <a href="https://tele-healthv2.vercel.app/index.html" target="_blank" style="color:var(--accent)">Live Site →</a>
+                    <div class="panel" role="tabpanel" id="p-skills" aria-labelledby="t-skills">
+                        <ul class="chips">
+                            <li>JavaScript</li><li>TypeScript</li><li>React</li><li>React Native and Expo</li>
+                            <li>HTML</li><li>CSS</li><li>Python</li><li>Django</li><li>Java</li><li>C++ on ESP32</li>
+                            <li>Supabase</li><li>Database fundamentals</li><li>Basic networking</li>
+                            <li>UI/UX design</li><li>Digital art</li><li>Photography</li>
+                        </ul>
+                    </div>
+
+                    <div class="panel" role="tabpanel" id="p-school" aria-labelledby="t-school" hidden>
+                        <ol class="timeline">
+                            <li><strong>University of Science and Technology of Southern Philippines</strong>BS Information Technology, current</li>
+                            <li><strong>COC Senior High School</strong>TVL-IT, focused on programming, 2020 to 2023</li>
+                            <li><strong>Cagayan de Oro National High School</strong>Junior high school, 2018 to 2020</li>
+                        </ol>
+                    </div>
+
+                    <div class="panel" role="tabpanel" id="p-life" aria-labelledby="t-life" hidden>
+                        <dl>
+                            <dt>Hobbies</dt><dd>Drawing, gaming, editing, cooking</dd>
+                            <dt>Art styles</dt><dd>Landscape digital painting, anime, semi-realism</dd>
+                            <dt>Food</dt><dd>Anything spicy, as long as it is edible</dd>
+                            <dt>Music</dt><dd>J-pop, anime OP/ED, indie pop, jazz, psychedelia, lo-fi</dd>
+                            <dt>Games</dt><dd>Mobile Legends, League of Legends, Wild Rift, Valorant, CODM, GTA V, Genshin Impact, Wuthering Waves and any other games</dd>
+                        </dl>
+                    </div>
+
+                    <div class="panel" role="tabpanel" id="p-profile" aria-labelledby="t-profile" hidden>
+                        <dl>
+                            <dt>Birthdate</dt><dd>June 7, 2005</dd>
+                            <dt>Birthplace</dt><dd>Maramag District Hospital, Maramag, Bukidnon</dd>
+                            <dt>Address</dt><dd>Zone 13, Assumption Village, Patag, Cagayan de Oro City</dd>
+                            <dt>Sex</dt><dd>Male</dd>
+                            <dt>Status</dt><dd>Single</dd>
+                            <dt>Nationality</dt><dd>Filipino</dd>
+                            <dt>Religion</dt><dd>Catholic</dd>
+                            <dt>Height and weight</dt><dd>5'1", 59 kg</dd>
+                        </dl>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <img src="W2.png">
-                <div class="info">
-                    <strong>Demo Facebook</strong><br>
-                    <a href="https://akosiriinieru.github.io/website/" target="_blank" style="color:var(--accent)">Live Site →</a>
+        </section>
+
+        <section id="projects" class="reveal">
+            <h2>Projects</h2>
+            <p class="intro">Pick a project, then drag the model to turn it.</p>
+            <div class="lab">
+                <div class="picker" role="tablist" aria-label="Projects"></div>
+                <div class="stage">
+                    <canvas id="model-canvas" aria-label="3D model for the selected project"></canvas>
                 </div>
+                <article class="detail" aria-live="polite"></article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact" class="exit-down">
-        <h2>📬 Get In Touch</h2>
-        <div style="text-align: center;">
-            <a href="mailto:maghanoy.renhiel765@gmail.com" class="contact-pill">Email Me</a>
-            <a href="https://github.com/akosiRIINIERU" class="contact-pill" target="_blank">Github</a>
-            <a href="https://www.facebook.com/akosi.ulan23" class="contact-pill" target="_blank">Facebook</a>
-            <a href="https://www.instagram.com/rune.nyaa675/" class="contact-pill" target="_blank">Instagram</a>
-        </div>
-    </section>
+        <section id="gallery" class="reveal">
+            <h2>Art and photography</h2>
+            <p class="intro">Drag to spin the ring. Select a picture to see it full size.</p>
+            <div class="filters">
+                <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+                <button type="button" data-filter="art" aria-pressed="false">Digital art</button>
+                <button type="button" data-filter="photo" aria-pressed="false">Photography</button>
+            </div>
+            <div class="ring-view">
+                <div class="ring"></div>
+            </div>
+            <div class="ring-controls">
+                <button type="button" data-turn="-1">Previous</button>
+                <p class="ring-caption" aria-live="polite"></p>
+                <button type="button" data-turn="1">Next</button>
+            </div>
+        </section>
 
-    <div style="text-align:center; padding:40px; color:#555; font-style:italic;">
-        “KISS - Keep It Simple, Stupid.”
-    </div>
+        <section id="repos" class="reveal">
+            <h2>More from my GitHub</h2>
+            <p class="intro">Class work, experiments and earlier builds by <a href="https://github.com/akosiRIINIERU" target="_blank" rel="noopener">akosiRIINIERU</a>.</p>
+            <div class="filters" id="repo-filters"></div>
+            <ul class="repo-list"></ul>
+        </section>
+
+        <section id="contact" class="reveal">
+            <h2>Get in touch</h2>
+            <p class="intro">Email <a href="mailto:maghanoy.renhiel765@gmail.com">maghanoy.renhiel765@gmail.com</a> or call <a href="tel:+639971681197">0997 168 1197</a>.</p>
+            <div class="actions">
+                <a class="btn solid magnetic" href="mailto:maghanoy.renhiel765@gmail.com">Email me</a>
+                <a class="btn magnetic" href="https://github.com/akosiRIINIERU" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn magnetic" href="https://www.facebook.com/akosi.ulan23" target="_blank" rel="noopener">Facebook</a>
+                <a class="btn magnetic" href="https://www.instagram.com/rune.nyaa675/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        © 2026 Renhiel B. Maghanoy — All Rights Reserved<br>
-        BS Information Technology Student @ USTP
+        <p>"KISS: Keep It Simple, Stupid."</p>
+        <p>© 2026 Renhiel B. Maghanoy</p>
     </footer>
 
-    <script>
-        const sections = document.querySelectorAll('section');
-        
-        const observerOptions = {
-            threshold: 0.1
-        };
+    <dialog class="lightbox">
+        <img alt="">
+        <p></p>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                const rect = entry.boundingClientRect;
-                
-                if (entry.isIntersecting) {
-                    // Coming into view: Reset to center
-                    entry.target.classList.add('show');
-                    entry.target.classList.remove('exit-up', 'exit-down');
-                } else {
-                    // Leaving view
-                    entry.target.classList.remove('show');
-                    
-                    // Determine if it left through the top or bottom
-                    if (rect.top < 0) {
-                        // Left through the top
-                        entry.target.classList.add('exit-up');
-                        entry.target.classList.remove('exit-down');
-                    } else {
-                        // Left through the bottom
-                        entry.target.classList.add('exit-down');
-                        entry.target.classList.remove('exit-up');
-                    }
-                }
-            });
-        }, observerOptions);
-
-        sections.forEach(section => observer.observe(section));
-    </script>
-
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+    <script type="module" src="scenes.js"></script>
 </body>
 </html>
