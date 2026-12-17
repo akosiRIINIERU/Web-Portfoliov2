@@ -14,9 +14,10 @@ const dark = mat(0x1c1c20, { metalness: .8 });
 const bone = mat(BONE, { metalness: .1 });
 
 // Renderer + camera + lights for one canvas. `tick` runs only while the canvas is on screen.
-function stage(canvas, distance, tick) {
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+function stage(canvas, distance, tick, pixel = .4) {
+    // Rendered at a fraction of the real size, then scaled up crisp, for a 16-bit look.
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+    renderer.setPixelRatio(pixel);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, .1, 100);
     camera.position.z = distance;
@@ -38,7 +39,8 @@ function stage(canvas, distance, tick) {
     let visible = true;
     new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
     renderer.setAnimationLoop(ms => {
-        if (!visible) return;
+        // Skip work while off screen or while the loading screen covers the page.
+        if (!visible || document.documentElement.classList.contains('booting')) return;
         tick(ms / 1000, camera);
         renderer.render(scene, camera);
     });
@@ -196,7 +198,7 @@ function hero() {
             s.material.opacity = Math.sin(Math.min(d.life / 1.1, 1) * Math.PI) * .8;
             if (d.life > 1.1) { d.life = 0; d.start = t + 2 + Math.random() * 6; }
         }
-    });
+    }, .33);
     scene.add(field, group, embers);
 }
 
@@ -342,7 +344,7 @@ function viewer() {
         turntable.rotation.y += (1 - ease) * 4;
         camera.position.z = camera.aspect < 1 ? 8 / camera.aspect * .95 : 8;
         if (!reduced) model.userData.tick?.(t);
-    });
+    }, .45);
     scene.add(turntable, floor);
     addEventListener('project', e => show(e.detail));
     show(window.currentModel);
@@ -353,4 +355,8 @@ for (const start of [hero, viewer]) {
     try { start(); } catch (error) { console.warn('3D scene disabled:', error); }
 }
 document.documentElement.classList.add('webgl');
-})().catch(error => console.warn('3D library could not load:', error));
+dispatchEvent(new Event('three-ready'));
+})().catch(error => {
+    console.warn('3D library could not load:', error);
+    dispatchEvent(new Event('three-ready'));
+});

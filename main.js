@@ -13,6 +13,10 @@
 
     /* ---------- reveal, scroll progress, active nav ---------- */
     document.documentElement.classList.add('js');
+
+    const setBar = () => document.documentElement.style.setProperty('--bar-h', $('.bar').offsetHeight + 'px');
+    addEventListener('resize', setBar);
+    setBar();
     const reveal = new IntersectionObserver(entries => entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('show'); reveal.unobserve(e.target); }
     }), { rootMargin: '0px 0px -12% 0px' });
@@ -207,4 +211,11 @@
         filters.append(b);
     });
     showRepos('All');
+
+    /* ---------- game cartridges ---------- */
+    $('.carts').replaceChildren(...GAMES.map(([name, platform, note]) => el('li', { className: 'cart' },
+        el('div', { className: 'label' }, el('strong', { textContent: name })),
+        el('p', { textContent: platform }),
+        ...(note ? [el('p', { className: 'note', textContent: note })] : [])
+    )));
 })();

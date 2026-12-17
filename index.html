@@ -8,19 +8,32 @@
     <link rel="icon" href="icon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="loader" id="loader" aria-hidden="true">
+        <p class="loader-title">RiinieruNova</p>
+        <canvas width="240" height="54"></canvas>
+        <p class="loader-percent">0%</p>
+        <div class="loader-log"></div>
+        <p class="loader-tip"></p>
+        <button class="btn solid loader-start" type="button" hidden>Press start</button>
+    </div>
+    <noscript><style>.loader { display: none; }</style></noscript>
+    <script src="sprites.js"></script>
+    <script src="loader.js"></script>
+
     <div class="progress" aria-hidden="true"></div>
 
     <header class="bar">
-        <a class="brand" href="#home">RiinieruNova</a>
+        <a class="brand" href="#home">Ryunn</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#gallery">Gallery</a>
+            <a href="#games">Games</a>
             <a href="#repos">All repos</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -31,13 +44,13 @@
             <canvas id="hero-canvas" aria-label="A red core inside a cracked black shell. Click it to shatter it."></canvas>
             <div class="hero-text">
                 <h1><span>Renhiel B.</span> <span>Maghanoy</span></h1>
-                <p>Third-year BSIT student at USTP. I build web and mobile apps, paint digitally and take photos.</p>
+                <p>Fourth-year BSIT student at USTP. I build web and mobile apps, paint digitally and take photos.</p>
                 <div class="actions">
                     <a class="btn solid magnetic" href="#projects">See my projects</a>
                     <a class="btn magnetic" href="#gallery">Open the gallery</a>
                 </div>
             </div>
-            <p class="hint">Click the shell to break it</p>
+            <p class="hint">▶ Click the shell to break it</p>
         </section>
 
         <section id="about" class="reveal">
@@ -49,7 +62,7 @@
                 </figure>
 
                 <div>
-                    <p class="lead">I am a third-year Information Technology student at <strong>USTP</strong> with a passion for web development, digital art and creative media. I design visually appealing interfaces and capture meaningful moments through technology and artistic expression.</p>
+                    <p class="lead">I am a fourth-year Information Technology student at <strong>USTP</strong> with a passion for web development, digital art and creative media. I design visually appealing interfaces and capture meaningful moments through technology and artistic expression.</p>
 
                     <div class="tabs" role="tablist" aria-label="More about me">
                         <button role="tab" id="t-skills" aria-controls="p-skills" aria-selected="true">Skills</button>
@@ -58,7 +71,7 @@
                         <button role="tab" id="t-profile" aria-controls="p-profile" aria-selected="false">Profile</button>
                     </div>
 
-                    <div class="panel" role="tabpanel" id="p-skills" aria-labelledby="t-skills">
+                    <div class="panel window" role="tabpanel" id="p-skills" aria-labelledby="t-skills">
                         <ul class="chips">
                             <li>JavaScript</li><li>TypeScript</li><li>React</li><li>React Native and Expo</li>
                             <li>HTML</li><li>CSS</li><li>Python</li><li>Django</li><li>Java</li><li>C++ on ESP32</li>
@@ -67,25 +80,25 @@
                         </ul>
                     </div>
 
-                    <div class="panel" role="tabpanel" id="p-school" aria-labelledby="t-school" hidden>
+                    <div class="panel window" role="tabpanel" id="p-school" aria-labelledby="t-school" hidden>
                         <ol class="timeline">
-                            <li><strong>University of Science and Technology of Southern Philippines</strong>BS Information Technology, current</li>
+                            <li><strong>University of Science and Technology of Southern Philippines</strong>BS Information Technology, 4th year (current)</li>
                             <li><strong>COC Senior High School</strong>TVL-IT, focused on programming, 2020 to 2023</li>
                             <li><strong>Cagayan de Oro National High School</strong>Junior high school, 2018 to 2020</li>
                         </ol>
                     </div>
 
-                    <div class="panel" role="tabpanel" id="p-life" aria-labelledby="t-life" hidden>
+                    <div class="panel window" role="tabpanel" id="p-life" aria-labelledby="t-life" hidden>
                         <dl>
                             <dt>Hobbies</dt><dd>Drawing, gaming, editing, cooking</dd>
                             <dt>Art styles</dt><dd>Landscape digital painting, anime, semi-realism</dd>
                             <dt>Food</dt><dd>Anything spicy, as long as it is edible</dd>
                             <dt>Music</dt><dd>J-pop, anime OP/ED, indie pop, jazz, psychedelia, lo-fi</dd>
-                            <dt>Games</dt><dd>Mobile Legends, League of Legends, Wild Rift, Valorant, CODM, GTA V, Genshin Impact, Wuthering Waves and any other games</dd>
+                            <dt>Games</dt><dd>Lots of them. See the <a href="#games">Games</a> section.</dd>
                         </dl>
                     </div>
 
-                    <div class="panel" role="tabpanel" id="p-profile" aria-labelledby="t-profile" hidden>
+                    <div class="panel window" role="tabpanel" id="p-profile" aria-labelledby="t-profile" hidden>
                         <dl>
                             <dt>Birthdate</dt><dd>June 7, 2005</dd>
                             <dt>Birthplace</dt><dd>Maramag District Hospital, Maramag, Bukidnon</dd>
@@ -115,7 +128,7 @@
 
         <section id="gallery" class="reveal">
             <h2>Art and photography</h2>
-            <p class="intro">Drag to spin the ring. Select a picture to see it full size. More of my art is on <a href="https://www.instagram.com/hi_ryunnn/" target="_blank" rel="noopener">Instagram @hi_ryunnn</a>.</p>
+            <p class="intro">Drag to spin the ring. Select a picture to see it full size. See more on my <a href="https://www.instagram.com/hi_ryunnn/" target="_blank" rel="noopener">Instagram</a>.</p>
             <div class="filters">
                 <button type="button" data-filter="all" aria-pressed="true">Everything</button>
                 <button type="button" data-filter="art" aria-pressed="false">Digital art</button>
@@ -129,6 +142,36 @@
                 <p class="ring-caption" aria-live="polite"></p>
                 <button type="button" data-turn="1">Next</button>
             </div>
+        </section>
+
+        <section id="games" class="reveal">
+            <h2>Games</h2>
+            <p class="intro">Play a round of Bug Runner, a little game I made for this page, then see what I play when I'm not coding.</p>
+            <div class="arcade-row">
+                <div class="arcade">
+                    <p class="marquee">Bug Runner</p>
+                    <div class="screen">
+                        <canvas id="game" width="320" height="150" tabindex="0" aria-label="Bug Runner. Press Space or tap to jump over bugs and collect gems."></canvas>
+                    </div>
+                    <div class="controls">
+                        <p>Space, Up or tap to jump. Hold to jump higher. Duck under flying bugs by staying on the ground.</p>
+                        <p>Best <strong id="game-best">0</strong></p>
+                    </div>
+                </div>
+                <aside class="player-card window">
+                    <h3>Player 1</h3>
+                    <dl>
+                        <dt>Steam name</dt><dd>Ryunn67</dd>
+                        <dt>On Steam since</dt><dd>December 2023</dd>
+                        <dt>Most played</dt><dd>GTA V Enhanced, 617 hours</dd>
+                        <dt>Mains</dt><dd>Gold, EXP and mid lane in Mobile Legends</dd>
+                        <dt>Valorant peak</dt><dd>Silver</dd>
+                    </dl>
+                    <a class="btn solid magnetic" href="https://steamcommunity.com/id/Ryuseeiiii/" target="_blank" rel="noopener">Add me on Steam</a>
+                </aside>
+            </div>
+            <h3 class="sub">My game library</h3>
+            <ul class="carts"></ul>
         </section>
 
         <section id="repos" class="reveal">
@@ -145,8 +188,8 @@
                 <a class="btn solid magnetic" href="mailto:maghanoy.renhiel765@gmail.com">Email me</a>
                 <a class="btn magnetic" href="https://github.com/akosiRIINIERU" target="_blank" rel="noopener">GitHub</a>
                 <a class="btn magnetic" href="https://www.facebook.com/akosi.ulan23" target="_blank" rel="noopener">Facebook</a>
-                <a class="btn magnetic" href="https://www.instagram.com/hi_ryunnn/" target="_blank" rel="noopener">Art Instagram</a>
-                <a class="btn magnetic" href="https://www.instagram.com/rune.nyaa675/" target="_blank" rel="noopener">Instagram</a>
+                <a class="btn magnetic" href="https://www.instagram.com/hi_ryunnn/" target="_blank" rel="noopener">Instagram</a>
+                <a class="btn magnetic" href="https://steamcommunity.com/id/Ryuseeiiii/" target="_blank" rel="noopener">Steam</a>
             </div>
         </section>
     </main>
@@ -164,6 +207,7 @@
 
     <script src="data.js"></script>
     <script src="main.js"></script>
+    <script src="game.js"></script>
     <script src="scenes.js"></script>
 </body>
 </html>
